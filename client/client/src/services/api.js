@@ -1,5 +1,4 @@
- const API_URL = "https://smart-study-planner-backend16.onrender.com/api";
-
+const API_URL = "https://smart-study-planner-backend16.onrender.com/api";
 export async function apiRequest(endpoint, options = {}) {
   const token = localStorage.getItem("token");
 
@@ -12,7 +11,7 @@ export async function apiRequest(endpoint, options = {}) {
     },
   });
 
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json();
 
   if (!response.ok) {
     throw new Error(data.message || "Something went wrong");
